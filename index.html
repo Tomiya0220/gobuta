@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    padding-top:80px;
+}
+
+h1{
+    font-size:40px;
+}
+
+button{
+    font-size:24px;
+    padding:15px 40px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#result{
+    margin-top:40px;
+    font-size:30px;
+}
+
+.card{
+    margin-top:20px;
+    padding:30px;
+    border-radius:15px;
+    display:inline-block;
+    min-width:250px;
+    font-size:24px;
+}
+
+.r1{background:#888;}
+.r2{background:#3fa9f5;}
+.r3{background:#9b59b6;}
+.r4{background:#e67e22;}
+.r5{
+    background:linear-gradient(45deg,gold,orange);
+    color:black;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+
+<button onclick="gacha()">ガチャを引く</button>
+
+<div id="result"></div>
+
+<script>
+
+const characters = [
+{ name:"スライム", rarity:1 },
+{ name:"ゴブリン", rarity:1 },
+{ name:"兵士", rarity:2 },
+{ name:"魔法使い", rarity:3 },
+{ name:"ドラゴン", rarity:4 },
+{ name:"伝説の勇者", rarity:5 }
+];
+
+//確率設定
+function getRarity(){
+
+let r = Math.random();
+
+if(r < 0.40) return 1;
+if(r < 0.70) return 2;
+if(r < 0.88) return 3;
+if(r < 0.97) return 4;
+return 5;
+
+}
+
+function gacha(){
+
+let rarity = getRarity();
+
+//該当レア抽選
+let list = characters.filter(c => c.rarity === rarity);
+let char = list[Math.floor(Math.random()*list.length)];
+
+let stars = "★".repeat(rarity);
+
+document.getElementById("result").innerHTML =
+`<div class="card r${rarity}">
+${stars}<br><br>
+${char.name}
+</div>`;
+
+}
+
+</script>
+
+</body>
+</html>
